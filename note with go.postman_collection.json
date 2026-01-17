@@ -1,0 +1,401 @@
+{
+  "info": {
+    "_postman_id": "0dc00b9e-8d98-4662-92d6-1c20bb8b76c0",
+    "name": "note with go",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38181591"
+  },
+  "item": [
+    {
+      "name": "get all notes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/notes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "notes"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "get all notes",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/notes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "notes"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 17 Jan 2026 22:48:46 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "154"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n    {\n        \"_id\": \"696c11c2748bc7d39937c258\",\n        \"title\": \"Note 1\",\n        \"content\": \"Content 1\",\n        \"createdAt\": \"2026-01-17T22:48:34.603Z\",\n        \"updatedAt\": \"2026-01-17T22:48:34.603Z\"\n    }\n]"
+        }
+      ]
+    },
+    {
+      "name": "create note",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\t{\r\n\t\t\"title\": \"Note 1\",\r\n\t\t\"content\": \"Content 1\"\r\n\t}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/notes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "notes"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "New Request",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\t{\r\n\t\t\"title\": \"Note 1\",\r\n\t\t\"content\": \"Content 1\"\r\n\t}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/notes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "notes"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 17 Jan 2026 22:48:34 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "170"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"_id\": \"696c11c2748bc7d39937c258\",\n    \"title\": \"Note 1\",\n    \"content\": \"Content 1\",\n    \"createdAt\": \"2026-01-18T04:48:34.6039807+06:00\",\n    \"updatedAt\": \"2026-01-18T04:48:34.6039807+06:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "update note",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "\t{\r\n\t\t\"title\": \"Note 2\",\r\n\t\t\"content\": \"Content 1\"\r\n\t}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/notes/:id",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "notes",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "696c12bb748bc7d39937c25a"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "New Request",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\t{\r\n\t\t\"title\": \"Note 1\",\r\n\t\t\"content\": \"Content 1\"\r\n\t}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/notes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "notes"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 17 Jan 2026 22:48:34 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "170"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"_id\": \"696c11c2748bc7d39937c258\",\n    \"title\": \"Note 1\",\n    \"content\": \"Content 1\",\n    \"createdAt\": \"2026-01-18T04:48:34.6039807+06:00\",\n    \"updatedAt\": \"2026-01-18T04:48:34.6039807+06:00\"\n}"
+        },
+        {
+          "name": "update note",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\t{\r\n\t\t\"title\": \"Note 2\",\r\n\t\t\"content\": \"Content 1\"\r\n\t}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/notes/:id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "notes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "696c12bb748bc7d39937c25a"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 17 Jan 2026 22:53:04 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "157"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"_id\": \"696c12bb748bc7d39937c25a\",\n    \"title\": \"Note 2\",\n    \"content\": \"Content 1\",\n    \"createdAt\": \"0001-01-01T00:00:00Z\",\n    \"updatedAt\": \"2026-01-18T04:53:04.1129014+06:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get a specific note",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": [
+        {
+          "name": "Get a specific note",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/notes/:id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "notes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "696c11c2748bc7d39937c258"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 17 Jan 2026 22:50:03 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "152"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"_id\": \"696c11c2748bc7d39937c258\",\n    \"title\": \"Note 1\",\n    \"content\": \"Content 1\",\n    \"createdAt\": \"2026-01-17T22:48:34.603Z\",\n    \"updatedAt\": \"2026-01-17T22:48:34.603Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "delete note",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/notes/:id",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "notes",
+            ":id"
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "696c11c2748bc7d39937c258"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "delete note",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/notes/:id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "notes",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "696c11c2748bc7d39937c258"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 17 Jan 2026 22:51:13 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "40"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"message\": \"Note deleted successfully\"\n}"
+        }
+      ]
+    }
+  ]
+}
