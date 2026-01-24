@@ -14,6 +14,7 @@ import (
 
 var Client *mongo.Client
 var Collection *mongo.Collection
+var UsersCollection *mongo.Collection
 
 // InitDatabase initializes the MongoDB connection
 func InitDatabase() error {
@@ -47,6 +48,7 @@ func InitDatabase() error {
 	}
 
 	Collection = Client.Database("note-app-notion").Collection("notes")
+	UsersCollection = Client.Database("note-app-notion").Collection("users")
 	fmt.Println("Connected to MongoDB!")
 
 	return nil

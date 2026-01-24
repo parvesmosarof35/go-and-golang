@@ -171,3 +171,63 @@ func main() {
 // }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+Authentication System Features:
+New Files Created:
+auth.go - Registration, login, JWT token generation
+middleware.go - JWT authentication middleware
+Updated models.go - Added User struct with password hashing
+Updated database.go - Added users collection
+Updated routes.go - Added auth routes and protected endpoints
+Updated handlers.go - Added user ownership checks
+🚀 API Endpoints:
+Authentication:
+POST /auth/register - Register new user
+POST /auth/login - Login user
+Notes (Public Access):
+GET /notes - View all notes (public)
+GET /notes/{id} - View specific note (public)
+Notes (Protected - Require JWT):
+POST /notes - Create note (authenticated users only)
+PUT /notes/{id} - Update note (owner only)
+DELETE /notes/{id} - Delete note (owner only)
+Health Check:
+GET / - API status
+📦 Required Packages:
+You need to install these packages:
+
+bash
+go get github.com/golang-jwt/jwt/v5
+go get golang.org/x/crypto/bcrypt
+🔑 Usage Example:
+1. Register:
+
+bash
+curl -X POST http://localhost:8080/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email": "user@example.com", "password": "password123"}'
+2. Login:
+
+bash
+curl -X POST http://localhost:8080/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email": "user@example.com", "password": "password123"}'
+3. Create Note (with JWT):
+
+bash
+curl -X POST http://localhost:8080/notes \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -d '{"title": "My Note", "content": "Note content"}'
+The system now has complete user authentication with JWT tokens, password hashing, and proper authorization!

@@ -18,6 +18,12 @@ import (
 //		"content": "Content 1"
 //	}
 func createNote(w http.ResponseWriter, r *http.Request) {
+	userID, ok := getUserIDFromContext(r)
+	if !ok {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
 	var note Note
 	err := json.NewDecoder(r.Body).Decode(&note)
 	if err != nil {
@@ -25,6 +31,7 @@ func createNote(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	note.UserID = userID
 	note.CreatedAt = time.Now()
 	note.UpdatedAt = time.Now()
 
@@ -92,6 +99,12 @@ func getNote(w http.ResponseWriter, r *http.Request) {
 }
 
 func updateNote(w http.ResponseWriter, r *http.Request) {
+	userID, ok := getUserIDFromContext(r)
+	if !ok {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
 	id := r.URL.Path[len("/notes/"):]
 	if id == "" {
 		http.Error(w, "Note ID is required", http.StatusBadRequest)
@@ -116,6 +129,19 @@ func updateNote(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
+	// Check if note belongs to user
+	var existingNote Note
+	err = Collection.FindOne(ctx, bson.M{"_id": objectID}).Decode(&existingNote)
+	if err != nil {
+		http.Error(w, "Note not found", http.StatusNotFound)
+		return
+	}
+
+	if existingNote.UserID != userID {
+		http.Error(w, "Unauthorized to update this note", http.StatusForbidden)
+		return
+	}
+
 	update := bson.M{
 		"$set": bson.M{
 			"title":     note.Title,
@@ -124,17 +150,24 @@ func updateNote(w http.ResponseWriter, r *http.Request) {
 		},
 	}
 
-	_, err = Collection.UpdateOne(ctx, bson.M{"_id": objectID}, update)
+	_, err = Collection.UpdateOne(ctx, bson.M{"_id": objectID, "userId": userID}, update)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
 
 	note.ID = objectID
+	note.UserID = userID
 	json.NewEncoder(w).Encode(note)
 }
 
 func deleteNote(w http.ResponseWriter, r *http.Request) {
+	userID, ok := getUserIDFromContext(r)
+	if !ok {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
 	id := r.URL.Path[len("/notes/"):]
 	if id == "" {
 		http.Error(w, "Note ID is required", http.StatusBadRequest)
@@ -150,7 +183,20 @@ func deleteNote(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
-	_, err = Collection.DeleteOne(ctx, bson.M{"_id": objectID})
+	// Check if note belongs to user
+	var existingNote Note
+	err = Collection.FindOne(ctx, bson.M{"_id": objectID}).Decode(&existingNote)
+	if err != nil {
+		http.Error(w, "Note not found", http.StatusNotFound)
+		return
+	}
+
+	if existingNote.UserID != userID {
+		http.Error(w, "Unauthorized to delete this note", http.StatusForbidden)
+		return
+	}
+
+	_, err = Collection.DeleteOne(ctx, bson.M{"_id": objectID, "userId": userID})
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
