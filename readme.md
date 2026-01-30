@@ -1,3 +1,26 @@
+note-app/
+├── cmd/server/main.go           # ✅ Clean entry point
+├── internal/                    # ✅ Business logic
+│   ├── auth/handlers.go        # ✅ Authentication
+│   ├── note/handlers.go        # ✅ Note CRUD
+│   ├── user/handlers.go        # ✅ User management
+│   ├── config/config.go         # ✅ Configuration
+│   ├── database/mongodb.go     # ✅ Database layer
+│   └── middleware/auth.go       # ✅ JWT middleware
+├── pkg/                         # ✅ Reusable components
+│   ├── models/                  # ✅ Data models
+│   └── utils/                   # ✅ Helper functions
+├── api/routes/routes.go         # ✅ Route definitions
+└── docs/API.md                 # ✅ Complete documentation
+
+
+
+
+
+
+
+
+
 scope global scope || local scope || package scope 
 [Golang] 016 - Package Scope
 নিচে Go (Golang)–এর Scope, Package, এবং Import system নিয়ে সুন্দর, সহজ বাংলা ডকুমেন্টেশন দিলাম, উদাহরণসহ 👇

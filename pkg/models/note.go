@@ -1,4 +1,4 @@
-package main
+package models
 
 import (
 	"time"
@@ -15,10 +15,12 @@ type Note struct {
 	UpdatedAt time.Time          `json:"updatedAt,omitempty" bson:"updatedAt,omitempty"`
 }
 
-type User struct {
-	ID        primitive.ObjectID `json:"_id,omitempty" bson:"_id,omitempty"`
-	Email     string             `json:"email,omitempty" bson:"email,omitempty"`
-	Password  string             `json:"-" bson:"password,omitempty"` // "-" means don't include in JSON response
-	CreatedAt time.Time          `json:"createdAt,omitempty" bson:"createdAt,omitempty"`
-	UpdatedAt time.Time          `json:"updatedAt,omitempty" bson:"updatedAt,omitempty"`
+type CreateNoteRequest struct {
+	Title   string `json:"title" binding:"required"`
+	Content string `json:"content" binding:"required"`
+}
+
+type UpdateNoteRequest struct {
+	Title   string `json:"title,omitempty"`
+	Content string `json:"content,omitempty"`
 }
